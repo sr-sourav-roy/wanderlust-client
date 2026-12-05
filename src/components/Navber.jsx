@@ -22,6 +22,9 @@ const Navbar = () => {
           <Link href="/admin" className="text-black hover:text-cyan-500">
             Admin
           </Link>
+          <Link href="/add-destination" className="text-black hover:text-cyan-500">
+            Add Destination
+          </Link>
         </div>
 
         {/* Center Logo */}
