@@ -1,7 +1,17 @@
+"use client";
 import Link from "next/link";
 import { UserRound } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
+import { Avatar, Button } from "@heroui/react";
 
 const Navbar = () => {
+  const { data: session } = authClient.useSession();
+  const user = session?.user;
+
+  const handleSignOut = async () => {
+    await authClient.signOut();
+  };
+
   return (
     <nav className="mx-3 mt-4 bg-white px-5 py-3 shadow-md">
       <div className="grid grid-cols-3 items-center">
@@ -22,7 +32,10 @@ const Navbar = () => {
           <Link href="/admin" className="text-black hover:text-cyan-500">
             Admin
           </Link>
-          <Link href="/add-destination" className="text-black hover:text-cyan-500">
+          <Link
+            href="/add-destination"
+            className="text-black hover:text-cyan-500"
+          >
             Add Destination
           </Link>
         </div>
@@ -36,14 +49,36 @@ const Navbar = () => {
 
         {/* Right Navigation */}
         <div className="flex items-center justify-end gap-7 text-sm">
-          <Link href="/profile" className="flex items-center gap-1">
+          {/* <Link href="/profile" className="flex items-center gap-1">
             <UserRound size={16} />
             Profile
-          </Link>
-
-          <Link href="/login">Login</Link>
-
-          <Link href="/signup">Sign Up</Link>
+          </Link> */}
+          {user ? (
+            <>
+              <span>
+                <Avatar>
+                  <Avatar.Image
+                    referrerPolicy="no-referrer"
+                    alt="John Doe"
+                    src={user?.image}
+                  />
+                  <Avatar.Fallback>{user.name.charAt(0)}</Avatar.Fallback>
+                </Avatar>
+              </span>
+              <Button
+                onClick={handleSignOut}
+                variant="danger"
+                className="rounded-none"
+              >
+                Logout
+              </Button>
+            </>
+          ) : (
+            <>
+              <Link href="/login">Login</Link>
+              <Link href="/signup">Sign Up</Link>
+            </>
+          )}
         </div>
       </div>
     </nav>

@@ -3,14 +3,13 @@ import { Calendar } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { FiMapPin } from "react-icons/fi";
-import { SlCalender } from "react-icons/sl";
+
 
 const DestinationCard = ({ destintion }) => {
   const {
     _id,
     category,
     country,
-    description,
     destinationName,
     duration,
     imageUrl,
